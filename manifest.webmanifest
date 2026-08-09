@@ -1,0 +1,11 @@
+{
+  "name": "My Todo",
+  "short_name": "Todo",
+  "description": "オフラインで使える自分専用のTodoリスト",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#3d5afe",
+  "lang": "ja",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
