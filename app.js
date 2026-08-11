@@ -32,6 +32,7 @@ function render() {
     check.checked = task.completed;
     check.setAttribute('aria-label', `${task.title}を${task.completed ? '未完了' : '完了'}にする`);
     node.querySelector('.task-title').textContent = task.title;
+    node.querySelector('.edit-button').setAttribute('aria-label', `${task.title}を編集`);
     list.append(node);
   });
   const labels = { all: 'タスクはまだありません。', active: '未完了のタスクはありません。', completed: '完了したタスクはありません。' };
@@ -59,9 +60,38 @@ list.addEventListener('change', event => {
   task.completed = event.target.checked; saveTasks(); render();
 });
 list.addEventListener('click', event => {
-  if (!event.target.matches('.delete-button')) return;
-  const task = findTask(event.target); if (!task) return;
-  tasks = tasks.filter(item => item.id !== task.id); saveTasks(); render();
+  if (event.target.closest('.delete-button')) {
+    const task = findTask(event.target); if (!task) return;
+    tasks = tasks.filter(item => item.id !== task.id); saveTasks(); render();
+    return;
+  }
+  const editButton = event.target.closest('.edit-button');
+  if (editButton) {
+    const item = editButton.closest('.task-item');
+    const task = findTask(editButton); if (!task) return;
+    const editor = item.querySelector('.edit-form');
+    editor.querySelector('.edit-input').value = task.title;
+    editButton.hidden = true;
+    editor.hidden = false;
+    editor.querySelector('.edit-input').focus();
+    editor.querySelector('.edit-input').select();
+    return;
+  }
+  const cancelButton = event.target.closest('.cancel-edit-button');
+  if (cancelButton) {
+    const item = cancelButton.closest('.task-item');
+    item.querySelector('.edit-form').hidden = true;
+    item.querySelector('.edit-button').hidden = false;
+  }
+});
+list.addEventListener('submit', event => {
+  if (!event.target.matches('.edit-form')) return;
+  event.preventDefault();
+  const task = findTask(event.target);
+  const title = event.target.querySelector('.edit-input').value.trim();
+  if (!task || !title) return;
+  task.title = title;
+  saveTasks(); render();
 });
 document.querySelector('#settings-button').addEventListener('click', () => dialog.showModal());
 document.querySelector('#clear-completed').addEventListener('click', () => { tasks = tasks.filter(task => !task.completed); saveTasks(); dialog.close(); render(); });
