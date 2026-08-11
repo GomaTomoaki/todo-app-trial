@@ -23,6 +23,7 @@ h1 { font-size: clamp(2rem, 8vw, 2.7rem); letter-spacing: -.06em; margin: 0; }
 .task-title { display: block; line-height: 1.4; overflow-wrap: anywhere; }
 .task-item.done .task-title { color: #8a94aa; text-decoration: line-through; }
 .edit-form { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; align-items: center; }
+.edit-form[hidden] { display: none; }
 .edit-input { width: 100%; min-width: 0; border: 1px solid #3d5afe; border-radius: 8px; padding: 8px; outline-color: #3d5afe; }
 .save-button, .cancel-edit-button { border: 0; border-radius: 8px; font-size: .82rem; font-weight: 700; padding: 9px 10px; }
 .save-button { background: #3d5afe; color: #fff; }
