@@ -24,7 +24,7 @@ function render() {
   summary.textContent = tasks.length ? `未完了 ${activeCount} 件 / 全 ${tasks.length} 件` : 'まずは今日やることを追加しましょう';
   list.replaceChildren();
   const shown = visibleTasks();
-  shown.forEach(task => {
+  shown.forEach((task, index) => {
     const node = template.content.firstElementChild.cloneNode(true);
     node.dataset.id = task.id;
     node.classList.toggle('done', task.completed);
@@ -33,6 +33,12 @@ function render() {
     check.setAttribute('aria-label', `${task.title}を${task.completed ? '未完了' : '完了'}にする`);
     node.querySelector('.task-title').textContent = task.title;
     node.querySelector('.edit-button').setAttribute('aria-label', `${task.title}を編集`);
+    const moveUp = node.querySelector('.move-up-button');
+    const moveDown = node.querySelector('.move-down-button');
+    moveUp.disabled = index === 0;
+    moveDown.disabled = index === shown.length - 1;
+    moveUp.setAttribute('aria-label', `${task.title}を上へ移動`);
+    moveDown.setAttribute('aria-label', `${task.title}を下へ移動`);
     list.append(node);
   });
   const labels = { all: 'タスクはまだありません。', active: '未完了のタスクはありません。', completed: '完了したタスクはありません。' };
@@ -40,6 +46,17 @@ function render() {
   empty.textContent = labels[filter];
 }
 function findTask(element) { return tasks.find(task => task.id === element.closest('.task-item')?.dataset.id); }
+function moveTask(task, direction) {
+  const shown = visibleTasks();
+  const currentIndex = shown.indexOf(task);
+  const target = shown[currentIndex + direction];
+  if (!target) return;
+  const taskIndex = tasks.indexOf(task);
+  const targetIndex = tasks.indexOf(target);
+  [tasks[taskIndex], tasks[targetIndex]] = [tasks[targetIndex], tasks[taskIndex]];
+  saveTasks();
+  render();
+}
 
 form.addEventListener('submit', event => {
   event.preventDefault();
@@ -60,6 +77,16 @@ list.addEventListener('change', event => {
   task.completed = event.target.checked; saveTasks(); render();
 });
 list.addEventListener('click', event => {
+  const moveUpButton = event.target.closest('.move-up-button');
+  if (moveUpButton) {
+    const task = findTask(moveUpButton); if (task) moveTask(task, -1);
+    return;
+  }
+  const moveDownButton = event.target.closest('.move-down-button');
+  if (moveDownButton) {
+    const task = findTask(moveDownButton); if (task) moveTask(task, 1);
+    return;
+  }
   if (event.target.closest('.delete-button')) {
     const task = findTask(event.target); if (!task) return;
     tasks = tasks.filter(item => item.id !== task.id); saveTasks(); render();

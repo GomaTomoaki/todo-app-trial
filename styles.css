@@ -17,7 +17,7 @@ h1 { font-size: clamp(2rem, 8vw, 2.7rem); letter-spacing: -.06em; margin: 0; }
 .filter { border: 0; border-radius: 999px; background: transparent; color: #65708d; padding: 7px 12px; }
 .filter.active { color: #3046ce; background: #e8ebff; font-weight: 700; }
 .task-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
-.task-item { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; background: #fff; border: 1px solid #e7eaf2; border-radius: 16px; padding: 13px; box-shadow: 0 2px 8px #17203b08; }
+.task-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px; background: #fff; border: 1px solid #e7eaf2; border-radius: 16px; padding: 13px; box-shadow: 0 2px 8px #17203b08; }
 .task-content { min-width: 0; }
 .edit-button { width: 100%; border: 0; background: transparent; color: inherit; padding: 6px 2px; text-align: left; }
 .task-title { display: block; line-height: 1.4; overflow-wrap: anywhere; }
@@ -28,6 +28,9 @@ h1 { font-size: clamp(2rem, 8vw, 2.7rem); letter-spacing: -.06em; margin: 0; }
 .save-button, .cancel-edit-button { border: 0; border-radius: 8px; font-size: .82rem; font-weight: 700; padding: 9px 10px; }
 .save-button { background: #3d5afe; color: #fff; }
 .cancel-edit-button { background: #eef0f5; color: #536079; }
+.move-controls { display: grid; gap: 2px; }
+.move-up-button, .move-down-button { width: 28px; height: 25px; border: 0; border-radius: 7px; background: #eef0f5; color: #536079; font-size: .65rem; line-height: 1; padding: 0; }
+.move-up-button:disabled, .move-down-button:disabled { cursor: default; opacity: .35; }
 .check-wrap input { position: absolute; opacity: 0; }
 .checkmark { display: block; width: 23px; height: 23px; border: 2px solid #b4bdcf; border-radius: 50%; }
 .task-check:checked + .checkmark { border-color: #3d5afe; background: #3d5afe; box-shadow: inset 0 0 0 4px #fff; }
