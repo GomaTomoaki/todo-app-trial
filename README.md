@@ -11,10 +11,7 @@
 
 ## iPhoneでアプリとして登録するURL
 
-GitHubを開いて、以下に書かれているパスをコピーする。
-Settings → Pages → GitHub Pages → Visit site
-
-GitHub上では、リポジトリの **Settings → Pages → GitHub Pages → Visit site** からも、この公開URLを開けます。
+GitHub上では、リポジトリの **Settings → Pages → GitHub Pages → Visit site** から、この公開URLを開けます。
 
 ## データについて
 
